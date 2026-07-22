@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERN Auction Platform – Architecture Diagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#0a0e1a;color:#e2e8f0;min-height:100vh;padding:40px 20px}
+  h1{text-align:center;font-size:2rem;font-weight:800;background:linear-gradient(135deg,#6366f1,#a78bfa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+  .subtitle{text-align:center;color:#94a3b8;font-size:.9rem;margin-bottom:40px;letter-spacing:.5px}
+  .diagram{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+  /* LAYER */
+  .layer{border-radius:16px;padding:20px 24px;border:1px solid}
+  .layer-title{font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .layer-title .dot{width:8px;height:8px;border-radius:50%}
+
+  /* CLIENT */
+  .layer-client{background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.3)}
+  .layer-client .dot{background:#6366f1}
+  .layer-client .layer-title{color:#a5b4fc}
+
+  /* API */
+  .layer-api{background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.3)}
+  .layer-api .dot{background:#38bdf8}
+  .layer-api .layer-title{color:#7dd3fc}
+
+  /* BUSINESS */
+  .layer-biz{background:rgba(167,139,250,.08);border-color:rgba(167,139,250,.3)}
+  .layer-biz .dot{background:#a78bfa}
+  .layer-biz .layer-title{color:#c4b5fd}
+
+  /* DATA */
+  .layer-data{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.3)}
+  .layer-data .dot{background:#22c55e}
+  .layer-data .layer-title{color:#86efac}
+
+  /* EXTERNAL */
+  .layer-ext{background:rgba(251,146,60,.08);border-color:rgba(251,146,60,.3)}
+  .layer-ext .dot{background:#fb923c}
+  .layer-ext .layer-title{color:#fdba74}
+
+  /* CARDS */
+  .cards{display:flex;flex-wrap:wrap;gap:10px}
+  .card{border-radius:10px;padding:12px 16px;flex:1;min-width:140px;border:1px solid}
+  .card-title{font-size:.75rem;font-weight:700;margin-bottom:4px}
+  .card-items{font-size:.7rem;color:#94a3b8;line-height:1.7}
+  .card-items span{display:block}
+
+  /* Client cards */
+  .card-blue{background:rgba(99,102,241,.12);border-color:rgba(99,102,241,.25)}
+  .card-blue .card-title{color:#a5b4fc}
+  /* API cards */
+  .card-sky{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.25)}
+  .card-sky .card-title{color:#7dd3fc}
+  /* Biz cards */
+  .card-purple{background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.25)}
+  .card-purple .card-title{color:#c4b5fd}
+  /* Data cards */
+  .card-green{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.25)}
+  .card-green .card-title{color:#86efac}
+  /* Ext cards */
+  .card-orange{background:rgba(251,146,60,.12);border-color:rgba(251,146,60,.25)}
+  .card-orange .card-title{color:#fdba74}
+
+  /* ARROW */
+  .arrow{display:flex;align-items:center;justify-content:center;gap:10px;color:#475569;font-size:.7rem;letter-spacing:1px}
+  .arrow-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,#334155,transparent)}
+
+  /* LEGEND */
+  .legend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:30px}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:.72rem;color:#94a3b8}
+  .legend-dot{width:10px;height:10px;border-radius:50%}
+
+  /* FLOW ANNOTATIONS */
+  .flow-note{text-align:center;font-size:.68rem;color:#64748b;font-style:italic;margin-top:6px}
+
+  /* Print */
+  @media print{body{background:#fff;color:#000}h1{-webkit-text-fill-color:#3730a3}.subtitle{color:#64748b}}
+</style>
+</head>
+<body>
+
+<h1>MERN Stack Auction Platform</h1>
+<p class="subtitle">System Architecture Diagram &nbsp;·&nbsp; Full-Stack Web Application</p>
+
+<div class="diagram">
+
+  <!-- CLIENT LAYER -->
+  <div class="layer layer-client">
+    <div class="layer-title"><div class="dot"></div>Presentation Layer — React + Vite Frontend (Port 5173)</div>
+    <div class="cards">
+      <div class="card card-blue">
+        <div class="card-title">Pages / Views</div>
+        <div class="card-items">
+          <span>Home</span><span>Auctions List</span><span>Auction Detail</span>
+          <span>Create Auction</span><span>My Auctions</span><span>Leaderboard</span>
+          <span>UserProfile</span><span>Dashboard</span><span>Login / SignUp</span>
+          <span>Contact / About</span><span>Submit Commission</span>
+        </div>
+      </div>
+      <div class="card card-blue">
+        <div class="card-title">State Management</div>
+        <div class="card-items">
+          <span>Redux Toolkit</span>
+          <span>userSlice</span><span>auctionSlice</span>
+          <span>bidSlice</span><span>commissionSlice</span>
+          <span>superAdminSlice</span>
+        </div>
+      </div>
+      <div class="card card-blue">
+        <div class="card-title">UI Libraries</div>
+        <div class="card-items">
+          <span>Tailwind CSS</span><span>Shadcn/UI</span>
+          <span>React Router v6</span><span>Axios (HTTP)</span>
+          <span>React Hot Toast</span><span>Lucide Icons</span>
+        </div>
+      </div>
+      <div class="card card-blue">
+        <div class="card-title">Custom Components</div>
+        <div class="card-items">
+          <span>Navbar / Footer</span><span>Card components</span>
+          <span>Spinner / Loader</span><span>Protected Routes</span>
+          <span>Image Uploader</span><span>Bid Form</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">
+    <div class="arrow-line"></div>
+    HTTP/REST API (JSON) · Cookie-based JWT Auth · CORS
+    <div class="arrow-line"></div>
+  </div>
+
+  <!-- API LAYER -->
+  <div class="layer layer-api">
+    <div class="layer-title"><div class="dot"></div>API Gateway Layer — Express.js (Node.js · Port 4000)</div>
+    <div class="cards">
+      <div class="card card-sky">
+        <div class="card-title">User Routes</div>
+        <div class="card-items">
+          <span>POST /register</span><span>POST /login</span>
+          <span>GET /logout</span><span>GET /me</span>
+          <span>PUT /profile/update</span>
+          <span>GET /leaderboard</span>
+        </div>
+      </div>
+      <div class="card card-sky">
+        <div class="card-title">Auction Routes</div>
+        <div class="card-items">
+          <span>POST /create</span><span>GET /allitems</span>
+          <span>GET /auctiondetail/:id</span>
+          <span>PUT /item/update/:id</span>
+          <span>DELETE /delete/:id</span>
+          <span>GET /myitems</span>
+        </div>
+      </div>
+      <div class="card card-sky">
+        <div class="card-title">Bid Routes</div>
+        <div class="card-items">
+          <span>POST /place/:id</span>
+          <span>GET /bidders/:id</span>
+        </div>
+      </div>
+      <div class="card card-sky">
+        <div class="card-title">Commission Routes</div>
+        <div class="card-items">
+          <span>POST /proof</span>
+          <span>Admin review</span>
+          <span>Approve / Reject</span>
+        </div>
+      </div>
+      <div class="card card-sky">
+        <div class="card-title">Super Admin Routes</div>
+        <div class="card-items">
+          <span>GET /dashboard</span>
+          <span>GET /paymentproofs</span>
+          <span>PUT /proof/:id</span>
+          <span>DELETE /delete/:id</span>
+          <span>GET /users</span>
+          <span>DELETE /user/:id</span>
+        </div>
+      </div>
+      <div class="card card-sky">
+        <div class="card-title">Contact Route</div>
+        <div class="card-items">
+          <span>POST /contact</span>
+          <span>Email notification</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">
+    <div class="arrow-line"></div>
+    Middleware Pipeline: JWT Auth · Role Guard · Error Handler · File Upload
+    <div class="arrow-line"></div>
+  </div>
+
+  <!-- BUSINESS LAYER -->
+  <div class="layer layer-biz">
+    <div class="layer-title"><div class="dot"></div>Business Logic Layer — Controllers + Middleware + Automation</div>
+    <div class="cards">
+      <div class="card card-purple">
+        <div class="card-title">Controllers</div>
+        <div class="card-items">
+          <span>userController</span><span>auctionItemController</span>
+          <span>bidController</span><span>commissionController</span>
+          <span>superAdminController</span><span>contactController</span>
+        </div>
+      </div>
+      <div class="card card-purple">
+        <div class="card-title">Middlewares</div>
+        <div class="card-items">
+          <span>auth.js (JWT verify)</span>
+          <span>checkAuctionEndTime</span>
+          <span>trackCommissionStatus</span>
+          <span>catchAsyncErrors</span>
+          <span>errorMiddleware</span>
+        </div>
+      </div>
+      <div class="card card-purple">
+        <div class="card-title">Cron Jobs (node-cron)</div>
+        <div class="card-items">
+          <span>endedAuctionCron</span>
+          <span>→ closes expired auctions</span>
+          <span>→ selects highest bidder</span>
+          <span>verifyCommissionCron</span>
+          <span>→ checks pending payments</span>
+        </div>
+      </div>
+      <div class="card card-purple">
+        <div class="card-title">Utilities</div>
+        <div class="card-items">
+          <span>jwtToken.js</span>
+          <span>sendEmail.js (Nodemailer)</span>
+          <span>express-fileupload</span>
+          <span>Cloudinary SDK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">
+    <div class="arrow-line"></div>
+    Mongoose ODM · Schema Validation · Mongoose Queries
+    <div class="arrow-line"></div>
+  </div>
+
+  <!-- DATA LAYER -->
+  <div class="layer layer-data">
+    <div class="layer-title"><div class="dot"></div>Data Layer — MongoDB Atlas + Mongoose Schemas</div>
+    <div class="cards">
+      <div class="card card-green">
+        <div class="card-title">User Schema</div>
+        <div class="card-items">
+          <span>userName, email, password</span>
+          <span>phone, address, role</span>
+          <span>profileImage (Cloudinary)</span>
+          <span>bankDetails, paymentMethods</span>
+          <span>unpaidCommission</span>
+          <span>moneySpent / moneyEarned</span>
+          <span>auctionsWon</span>
+        </div>
+      </div>
+      <div class="card card-green">
+        <div class="card-title">Auction Schema</div>
+        <div class="card-items">
+          <span>title, description, category</span>
+          <span>condition, startingBid</span>
+          <span>currentBid, startTime, endTime</span>
+          <span>images[] (Cloudinary)</span>
+          <span>createdBy (ref: User)</span>
+          <span>commissionCalculated</span>
+          <span>highestBidder (ref: User)</span>
+        </div>
+      </div>
+      <div class="card card-green">
+        <div class="card-title">Bid Schema</div>
+        <div class="card-items">
+          <span>auctionItem (ref: Auction)</span>
+          <span>bidder.id, bidder.userName</span>
+          <span>bidder.profileImage</span>
+          <span>amount, timestamp</span>
+        </div>
+      </div>
+      <div class="card card-green">
+        <div class="card-title">Commission Schema</div>
+        <div class="card-items">
+          <span>amount</span>
+          <span>user (ref: User)</span>
+          <span>createdAt</span>
+        </div>
+      </div>
+      <div class="card card-green">
+        <div class="card-title">CommissionProof Schema</div>
+        <div class="card-items">
+          <span>userId (ref: User)</span>
+          <span>proof (Cloudinary URL)</span>
+          <span>status (pending/approved/rejected)</span>
+          <span>amount, comment</span>
+          <span>uploadedAt</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">
+    <div class="arrow-line"></div>
+    HTTPS / SDK API Calls
+    <div class="arrow-line"></div>
+  </div>
+
+  <!-- EXTERNAL SERVICES -->
+  <div class="layer layer-ext">
+    <div class="layer-title"><div class="dot"></div>External Services &amp; Infrastructure</div>
+    <div class="cards">
+      <div class="card card-orange">
+        <div class="card-title">MongoDB Atlas</div>
+        <div class="card-items">
+          <span>Cloud-hosted NoSQL DB</span>
+          <span>Replica Set</span>
+          <span>Auto-backups</span>
+        </div>
+      </div>
+      <div class="card card-orange">
+        <div class="card-title">Cloudinary</div>
+        <div class="card-items">
+          <span>Image CDN storage</span>
+          <span>Profile images</span>
+          <span>Auction images (multi)</span>
+          <span>Commission proof docs</span>
+        </div>
+      </div>
+      <div class="card card-orange">
+        <div class="card-title">Nodemailer / SMTP</div>
+        <div class="card-items">
+          <span>Contact form emails</span>
+          <span>Winner notification</span>
+          <span>Commission alerts</span>
+        </div>
+      </div>
+      <div class="card card-orange">
+        <div class="card-title">JWT / Cookies</div>
+        <div class="card-items">
+          <span>Stateless auth tokens</span>
+          <span>HttpOnly cookies</span>
+          <span>Role-based access</span>
+        </div>
+      </div>
+      <div class="card card-orange">
+        <div class="card-title">node-cron</div>
+        <div class="card-items">
+          <span>Scheduled jobs</span>
+          <span>Auction auto-close</span>
+          <span>Commission verification</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end diagram -->
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#6366f1"></div>Frontend (React/Vite)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#38bdf8"></div>REST API (Express)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>Business Logic</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>Database (MongoDB)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fb923c"></div>External Services</div>
+</div>
+
+<p class="flow-note" style="margin-top:16px">
+  Data Flow: Browser → React (Redux) → Axios HTTP → Express Routes → Middleware → Controllers → Mongoose → MongoDB Atlas &amp; Cloudinary
+</p>
+
+</body>
+</html>

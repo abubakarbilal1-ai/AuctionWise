@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --primary: 15 80% 50%;
+    --primary-foreground: 210 40% 98%;
+    
+    --auction-orange: #ff4d1c;
+    --auction-dark: #0a0a0c;
+    --auction-card: #141417;
+    --auction-border: rgba(255, 255, 255, 0.08);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-stone-800;
+  }
+  body {
+    @apply bg-[#0a0a0c] text-white;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(15, 80%, 50%, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(240, 80%, 50%, 0.1) 0px, transparent 50%);
+    overflow-x: hidden;
+    font-family: "Outfit", sans-serif;
+  }
+  #root {
+    overflow-x: hidden;
+    width: 100%;
+  }
+}
+
+/* Luxury Glassmorphism */
+.glass {
+  background: rgba(20, 20, 23, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.premium-shadow {
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #ffffff, #a1a1aa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.orange-gradient {
+  background: linear-gradient(to right, #ff4d1c, #ff8c00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

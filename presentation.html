@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Online Auction Platform – Presentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#0f0c29;color:#fff;overflow:hidden;height:100vh;width:100vw;}
+
+  /* ── slide container ── */
+  .slider{width:100%;height:100vh;position:relative;}
+  .slide{display:none;width:100%;height:100vh;padding:60px 80px;flex-direction:column;justify-content:center;align-items:flex-start;position:absolute;top:0;left:0;animation:fadeIn .5s ease;}
+  .slide.active{display:flex;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ── slide backgrounds ── */
+  .slide-1{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);}
+  .slide-2{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);}
+  .slide-3{background:linear-gradient(135deg,#0d1117,#161b22,#1f2937);}
+  .slide-4{background:linear-gradient(135deg,#1a0533,#2d0b57,#1a0533);}
+  .slide-5{background:linear-gradient(135deg,#0a1628,#0d2137,#0a1628);}
+  .slide-6{background:linear-gradient(135deg,#0c1a0c,#0f2d1a,#0c1a0c);}
+  .slide-7{background:linear-gradient(135deg,#1a0a00,#2d1500,#1a0a00);}
+  .slide-8{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);}
+  .slide-9{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);}
+  .slide-10{background:linear-gradient(135deg,#0f0c29,#1a0533,#24243e);}
+
+  /* ── accents ── */
+  .badge{display:inline-block;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:30px;padding:6px 18px;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;backdrop-filter:blur(10px);}
+  .accent{color:#a78bfa;}
+  .accent-gold{color:#fbbf24;}
+  .accent-green{color:#34d399;}
+  .accent-blue{color:#60a5fa;}
+
+  h1{font-size:58px;font-weight:800;line-height:1.15;margin-bottom:16px;}
+  h2{font-size:40px;font-weight:700;margin-bottom:20px;}
+  h3{font-size:22px;font-weight:600;margin-bottom:10px;}
+  p{font-size:17px;line-height:1.7;color:rgba(255,255,255,0.75);max-width:700px;}
+  .subtitle{font-size:20px;color:rgba(255,255,255,0.6);margin-bottom:30px;}
+
+  /* ── cards grid ── */
+  .grid{display:grid;gap:18px;margin-top:10px;}
+  .grid-2{grid-template-columns:1fr 1fr;}
+  .grid-3{grid-template-columns:1fr 1fr 1fr;}
+  .card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:22px 24px;backdrop-filter:blur(12px);transition:transform .2s;}
+  .card:hover{transform:translateY(-4px);}
+  .card-icon{font-size:32px;margin-bottom:10px;}
+  .card h3{font-size:18px;margin-bottom:6px;}
+  .card p{font-size:14px;color:rgba(255,255,255,0.65);}
+
+  /* ── timeline ── */
+  .timeline{list-style:none;margin-top:10px;}
+  .timeline li{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px;}
+  .tl-dot{min-width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;flex-shrink:0;}
+  .tl-text h3{font-size:17px;font-weight:600;margin-bottom:2px;}
+  .tl-text p{font-size:14px;color:rgba(255,255,255,0.6);}
+
+  /* ── tech stack pills ── */
+  .pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;}
+  .pill{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);border-radius:50px;padding:8px 20px;font-size:14px;font-weight:600;}
+
+  /* ── big stat ── */
+  .stats{display:flex;gap:40px;margin-top:30px;}
+  .stat{text-align:center;}
+  .stat-num{font-size:52px;font-weight:800;}
+  .stat-label{font-size:13px;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:1px;}
+
+  /* ── navigation ── */
+  .nav{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;z-index:100;}
+  .nav button{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:10px 28px;border-radius:50px;font-family:'Poppins',sans-serif;font-size:14px;cursor:pointer;transition:all .2s;backdrop-filter:blur(10px);}
+  .nav button:hover{background:rgba(255,255,255,0.25);}
+  .slide-counter{font-size:14px;color:rgba(255,255,255,0.5);min-width:60px;text-align:center;}
+
+  /* ── dots ── */
+  .dots{position:fixed;right:32px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.25);cursor:pointer;transition:all .2s;}
+  .dot.active{background:#a78bfa;transform:scale(1.4);}
+
+  /* ── slide number badge top-right ── */
+  .slide-num{position:fixed;top:32px;right:40px;font-size:13px;color:rgba(255,255,255,0.35);letter-spacing:1px;}
+
+  /* ── divider ── */
+  .divider{width:60px;height:4px;border-radius:2px;background:linear-gradient(90deg,#a78bfa,#60a5fa);margin-bottom:24px;}
+
+  /* ── full-center layout ── */
+  .center{align-items:center;text-align:center;}
+  .center p{margin:0 auto;}
+</style>
+</head>
+<body>
+
+<div class="slider">
+
+  <!-- SLIDE 1: Title -->
+  <div class="slide slide-1 active center">
+    <div class="badge">Final Year Project</div>
+    <h1>Online Auction<br/><span class="accent">Platform</span></h1>
+    <p class="subtitle">A modern, real-time bidding system built with the MERN Stack</p>
+    <div class="pills">
+      <span class="pill">MongoDB</span>
+      <span class="pill">Express.js</span>
+      <span class="pill">React.js</span>
+      <span class="pill">Node.js</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: Problem Statement -->
+  <div class="slide slide-2">
+    <div class="badge">Problem Statement</div>
+    <div class="divider"></div>
+    <h2>Why We Built This?</h2>
+    <p>Traditional auctions are limited by physical location, time, and lack of transparency. Buyers and sellers have no easy way to connect digitally for competitive bidding.</p>
+    <div class="grid grid-2" style="margin-top:30px;width:100%;">
+      <div class="card">
+        <div class="card-icon">📍</div>
+        <h3>Location Barrier</h3>
+        <p>People can only bid if they physically attend the auction venue.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏰</div>
+        <h3>Time Restrictions</h3>
+        <p>Fixed time slots mean many interested buyers miss opportunities.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💸</div>
+        <h3>No Price Transparency</h3>
+        <p>Bidders have no visibility of competing bids in real-time.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📝</div>
+        <h3>Manual Processes</h3>
+        <p>Commission calculation, winner tracking done manually — prone to errors.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Solution / Project Overview -->
+  <div class="slide slide-3">
+    <div class="badge">Our Solution</div>
+    <div class="divider"></div>
+    <h2>What Is This Platform?</h2>
+    <p>A full-stack web application that allows auctioneers to list items and bidders to place bids — all online, in real time, from anywhere in the world.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num accent">3</div>
+        <div class="stat-label">User Roles</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num accent-gold">15+</div>
+        <div class="stat-label">Pages</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num accent-green">5</div>
+        <div class="stat-label">Data Models</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num accent-blue">REST</div>
+        <div class="stat-label">API Design</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: Key Features -->
+  <div class="slide slide-4">
+    <div class="badge">Features</div>
+    <div class="divider"></div>
+    <h2>Key Features</h2>
+    <div class="grid grid-3" style="width:100%;">
+      <div class="card">
+        <div class="card-icon">🔨</div>
+        <h3>Live Auctions</h3>
+        <p>Create & manage auction listings with start/end time control.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Real-time Bidding</h3>
+        <p>Bidders place bids that update live — highest bid always visible.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Secure Login</h3>
+        <p>JWT authentication with role-based access for all user types.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📸</div>
+        <h3>Image Uploads</h3>
+        <p>Multi-image support for auction items via Cloudinary.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <h3>Leaderboard</h3>
+        <p>Top bidders ranked by money spent and auctions won.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💰</div>
+        <h3>Commission System</h3>
+        <p>Auto-calculated auctioneer commissions with payment proof upload.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: User Roles -->
+  <div class="slide slide-5">
+    <div class="badge">User Roles</div>
+    <div class="divider"></div>
+    <h2>Who Uses the Platform?</h2>
+    <div class="grid grid-3" style="width:100%;margin-top:20px;">
+      <div class="card" style="border-color:#a78bfa55;">
+        <div class="card-icon">👑</div>
+        <h3 style="color:#a78bfa;">Super Admin</h3>
+        <p>Manages the entire platform — approves auctioneers, monitors auctions, tracks commissions, and views analytics dashboard.</p>
+      </div>
+      <div class="card" style="border-color:#fbbf2455;">
+        <div class="card-icon">🏷️</div>
+        <h3 style="color:#fbbf24;">Auctioneer</h3>
+        <p>Creates and manages auction listings, uploads item images, sets starting bids, and pays commission after a sale.</p>
+      </div>
+      <div class="card" style="border-color:#34d39955;">
+        <div class="card-icon">🙋</div>
+        <h3 style="color:#34d399;">Bidder</h3>
+        <p>Browses active auctions, places bids, tracks won auctions, and manages their payment methods & profile.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: Tech Stack -->
+  <div class="slide slide-6">
+    <div class="badge">Technology</div>
+    <div class="divider"></div>
+    <h2>Tech Stack Used</h2>
+    <div class="grid grid-2" style="width:100%;margin-top:10px;">
+      <div class="card">
+        <h3 class="accent">🖥️ Frontend</h3>
+        <div class="pills" style="margin-top:12px;">
+          <span class="pill">React.js</span>
+          <span class="pill">Redux Toolkit</span>
+          <span class="pill">React Router</span>
+          <span class="pill">Axios</span>
+          <span class="pill">CSS3</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="accent-gold">⚙️ Backend</h3>
+        <div class="pills" style="margin-top:12px;">
+          <span class="pill">Node.js</span>
+          <span class="pill">Express.js</span>
+          <span class="pill">JWT Auth</span>
+          <span class="pill">Bcrypt</span>
+          <span class="pill">Node-Cron</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="accent-green">🗄️ Database & Storage</h3>
+        <div class="pills" style="margin-top:12px;">
+          <span class="pill">MongoDB</span>
+          <span class="pill">Mongoose</span>
+          <span class="pill">Cloudinary</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="accent-blue">🛠️ Dev Tools</h3>
+        <div class="pills" style="margin-top:12px;">
+          <span class="pill">Vite</span>
+          <span class="pill">Postman</span>
+          <span class="pill">Git & GitHub</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: How It Works -->
+  <div class="slide slide-7">
+    <div class="badge">Workflow</div>
+    <div class="divider"></div>
+    <h2>How It Works</h2>
+    <ul class="timeline">
+      <li>
+        <div class="tl-dot" style="background:#a78bfa33;color:#a78bfa;">1</div>
+        <div class="tl-text">
+          <h3>Register & Choose Role</h3>
+          <p>User signs up and selects a role — Auctioneer or Bidder — with a profile picture.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-dot" style="background:#fbbf2433;color:#fbbf24;">2</div>
+        <div class="tl-text">
+          <h3>Auctioneer Creates Listing</h3>
+          <p>Auctioneer adds item details, images, starting bid, and sets start/end time for the auction.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-dot" style="background:#34d39933;color:#34d399;">3</div>
+        <div class="tl-text">
+          <h3>Bidders Place Bids</h3>
+          <p>Registered bidders browse active auctions and place bids — highest bidder is always tracked.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-dot" style="background:#60a5fa33;color:#60a5fa;">4</div>
+        <div class="tl-text">
+          <h3>Auction Ends — Winner Declared</h3>
+          <p>When time expires, the system auto-selects the highest bidder. Commission is calculated for the auctioneer.</p>
+        </div>
+      </li>
+      <li>
+        <div class="tl-dot" style="background:#f4727233;color:#f47272;">5</div>
+        <div class="tl-text">
+          <h3>Payment & Commission</h3>
+          <p>Auctioneer pays platform commission. Admin verifies the proof and closes the transaction.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- SLIDE 8: Database Design -->
+  <div class="slide slide-8">
+    <div class="badge">Database</div>
+    <div class="divider"></div>
+    <h2>Database Design</h2>
+    <p>5 MongoDB collections handle all data for the platform.</p>
+    <div class="grid grid-3" style="width:100%;margin-top:20px;">
+      <div class="card">
+        <div class="card-icon">👤</div>
+        <h3>Users</h3>
+        <p>Name, email, role, profile image, payment methods, auctions won, money spent.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏷️</div>
+        <h3>Auctions</h3>
+        <p>Title, category, condition, images, starting bid, current bid, bids list, time range.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💵</div>
+        <h3>Bids</h3>
+        <p>Bidder reference, auction reference, and bid amount.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>Commissions</h3>
+        <p>Tracks the commission amount owed per auction transaction.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧾</div>
+        <h3>Commission Proofs</h3>
+        <p>Uploaded payment proof image and status (Pending / Approved / Rejected).</p>
+      </div>
+      <div class="card" style="border-color:#a78bfa55;">
+        <div class="card-icon">🔗</div>
+        <h3>Relationships</h3>
+        <p>All collections linked via MongoDB ObjectId references for fast queries.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: Challenges & Solutions -->
+  <div class="slide slide-9">
+    <div class="badge">Challenges</div>
+    <div class="divider"></div>
+    <h2>Challenges & Solutions</h2>
+    <div class="grid grid-2" style="width:100%;margin-top:10px;">
+      <div class="card">
+        <h3 class="accent">⚠️ Challenge</h3>
+        <p>Automatically ending auctions and notifying the system when time expires without user action.</p>
+        <br/>
+        <h3 class="accent-green">✅ Solution</h3>
+        <p>Used <strong>Node-Cron</strong> scheduler to automatically process ended auctions every minute in the background.</p>
+      </div>
+      <div class="card">
+        <h3 class="accent">⚠️ Challenge</h3>
+        <p>Handling image uploads securely without storing large files in the database.</p>
+        <br/>
+        <h3 class="accent-green">✅ Solution</h3>
+        <p>Integrated <strong>Cloudinary</strong> for cloud image storage — only URLs are saved in MongoDB.</p>
+      </div>
+      <div class="card">
+        <h3 class="accent">⚠️ Challenge</h3>
+        <p>Protecting routes so only authorized users access certain pages and actions.</p>
+        <br/>
+        <h3 class="accent-green">✅ Solution</h3>
+        <p>Implemented <strong>JWT-based authentication</strong> with role-based middleware on every protected API route.</p>
+      </div>
+      <div class="card">
+        <h3 class="accent">⚠️ Challenge</h3>
+        <p>Keeping global state (user, bids, auctions) consistent across all pages.</p>
+        <br/>
+        <h3 class="accent-green">✅ Solution</h3>
+        <p>Used <strong>Redux Toolkit</strong> slices for centralized state management across the entire React app.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: Conclusion -->
+  <div class="slide slide-10 center">
+    <div class="badge">Conclusion</div>
+    <div class="divider" style="margin:0 auto 24px;"></div>
+    <h2>Thank You!</h2>
+    <p style="font-size:18px;max-width:620px;">This platform successfully digitizes the auction process — making it accessible, transparent, and automated for buyers, sellers, and administrators alike.</p>
+    <div class="grid grid-3" style="width:80%;margin-top:36px;">
+      <div class="card" style="text-align:center;">
+        <div class="card-icon">🌐</div>
+        <h3>Fully Online</h3>
+        <p>No location restrictions</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="card-icon">🔒</div>
+        <h3>Secure</h3>
+        <p>JWT + encrypted passwords</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="card-icon">🚀</div>
+        <h3>Scalable</h3>
+        <p>MERN stack, cloud-ready</p>
+      </div>
+    </div>
+    <p style="margin-top:36px;font-size:15px;color:rgba(255,255,255,0.4);">MERN Stack Online Auction Platform &nbsp;|&nbsp; Final Year Project</p>
+  </div>
+
+</div>
+
+<!-- Slide number -->
+<div class="slide-num" id="slideNum">Slide 1 / 10</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button onclick="changeSlide(-1)">← Prev</button>
+  <span class="slide-counter" id="counter">1 / 10</span>
+  <button onclick="changeSlide(1)">Next →</button>
+</div>
+
+<!-- Dots -->
+<div class="dots" id="dots"></div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  // Build dots
+  const dotsContainer = document.getElementById('dots');
+  slides.forEach((_,i)=>{
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0?' active':'');
+    d.onclick = ()=>goTo(i);
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(n){
+    slides[current].classList.remove('active');
+    dotsContainer.children[current].classList.remove('active');
+    current = (n + total) % total;
+    slides[current].classList.add('active');
+    dotsContainer.children[current].classList.add('active');
+    document.getElementById('counter').textContent = (current+1)+' / '+total;
+    document.getElementById('slideNum').textContent = 'Slide '+(current+1)+' / '+total;
+  }
+
+  function changeSlide(dir){ goTo(current + dir); }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowDown') changeSlide(1);
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') changeSlide(-1);
+  });
+</script>
+</body>
+</html>

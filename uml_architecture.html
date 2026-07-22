@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERN Auction Platform – UML Architecture Diagrams</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #7c3aed;
+    --accent2: #0ea5e9;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 32px 24px;
+    line-height: 1.6;
+  }
+
+  /* ── Header ── */
+  header { text-align: center; margin-bottom: 48px; }
+  header h1 {
+    font-size: 2.2rem; font-weight: 800;
+    background: linear-gradient(135deg, #7c3aed, #a78bfa, #38bdf8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  header p { color: var(--muted); font-size: .92rem; }
+
+  /* ── Tab navigation ── */
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; margin-bottom: 36px;
+  }
+  .tab-btn {
+    padding: 10px 22px; border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted);
+    font-family: 'Inter', sans-serif; font-size: .85rem; font-weight: 500;
+    cursor: pointer; transition: all .2s;
+  }
+  .tab-btn:hover { border-color: #7c3aed; color: #a78bfa; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #7c3aed22, #0ea5e922);
+    border-color: #7c3aed; color: #a78bfa;
+  }
+
+  /* ── Section card ── */
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+  }
+  .card h2 {
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 6px; color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .badge {
+    font-size: .65rem; font-weight: 600; padding: 2px 8px;
+    border-radius: 20px; letter-spacing: .8px; text-transform: uppercase;
+  }
+  .badge-comp  { background:#7c3aed22; color:#a78bfa; border:1px solid #7c3aed44; }
+  .badge-class { background:#0ea5e922; color:#7dd3fc; border:1px solid #0ea5e944; }
+  .badge-seq   { background:#10b98122; color:#6ee7b7; border:1px solid #10b98144; }
+  .badge-dep   { background:#f59e0b22; color:#fcd34d; border:1px solid #f59e0b44; }
+  .badge-use   { background:#f4366022; color:#fb7185; border:1px solid #f4366044; }
+
+  .card p { color: var(--muted); font-size: .82rem; margin-bottom: 20px; margin-top: 4px; }
+
+  /* ── Mermaid wrapper ── */
+  .mermaid-box {
+    background: #0a0e1a;
+    border-radius: 10px;
+    padding: 24px;
+    overflow-x: auto;
+    border: 1px solid #1e2a3a;
+  }
+  .mermaid { text-align: center; }
+
+  /* ── Print ── */
+  @media print {
+    body { background:#fff; color:#000; }
+    header h1 { -webkit-text-fill-color:#3730a3; }
+    .tabs { display:none; }
+    .section { display:block !important; }
+    .card { border:1px solid #e2e8f0; break-inside:avoid; }
+    .mermaid-box { background:#f8fafc; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏛 MERN Stack Auction Platform</h1>
+  <p>UML Architecture Diagrams &nbsp;·&nbsp; Project Report Documentation</p>
+</header>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('comp')">📦 Component Diagram</button>
+  <button class="tab-btn" onclick="showTab('class')">🗂 Class Diagram</button>
+  <button class="tab-btn" onclick="showTab('seq')">🔄 Sequence Diagrams</button>
+  <button class="tab-btn" onclick="showTab('dep')">🖥 Deployment Diagram</button>
+  <button class="tab-btn" onclick="showTab('use')">👤 Use Case Diagram</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  1. COMPONENT DIAGRAM                                   -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="tab-comp" class="section active">
+  <div class="card">
+    <h2>System Component Diagram <span class="badge badge-comp">UML Component</span></h2>
+    <p>Shows the major architectural components and their interfaces across the three-tier MERN stack.</p>
+    <div class="mermaid-box">
+      <div class="mermaid">
+graph TB
+  subgraph CLIENT["🖥  CLIENT TIER — React + Vite (Port 5173)"]
+    direction TB
+    UI["Pages / Views\n(Home, Auctions, Bid, Profile,\nDashboard, Login, SignUp)"]
+    REDUX["Redux Store\n(userSlice · auctionSlice\nbidSlice · commissionSlice\nsuperAdminSlice)"]
+    AXIOS["Axios HTTP Client\n(API Service Layer)"]
+    UI --> REDUX --> AXIOS
+  end
+
+  subgraph SERVER["⚙️  SERVER TIER — Node.js + Express (Port 4000)"]
+    direction TB
+    ROUTES["Express Routers\n(/api/v1/user · /auctionitem\n/bid · /commission\n/superadmin · /contact)"]
+    MW["Middleware Pipeline\n(JWT Auth · Role Guard\nError Handler · File Upload)"]
+    CTRL["Controllers\n(userCtrl · auctionCtrl · bidCtrl\ncommissionCtrl · superAdminCtrl\ncontactCtrl)"]
+    CRON["Cron Jobs\n(endedAuctionCron\nverifyCommissionCron)"]
+    UTIL["Utilities\n(jwtToken · sendEmail)"]
+    ROUTES --> MW --> CTRL
+    CRON --> CTRL
+    CTRL --> UTIL
+  end
+
+  subgraph DATA["🗄  DATA TIER — MongoDB Atlas + Mongoose"]
+    direction LR
+    USER_M["User Model"]
+    AUC_M["Auction Model"]
+    BID_M["Bid Model"]
+    COM_M["Commission Model"]
+    PROOF_M["CommissionProof Model"]
+  end
+
+  subgraph EXT["☁️  EXTERNAL SERVICES"]
+    direction LR
+    CLOUD["Cloudinary\n(Image CDN)"]
+    SMTP["SMTP / Nodemailer\n(Email Service)"]
+    ATLAS["MongoDB Atlas\n(Cloud Database)"]
+  end
+
+  AXIOS -- "REST API\nHTTP/JSON\nCookies" --> ROUTES
+  CTRL -- "Mongoose ODM\nQueries" --> DATA
+  DATA -- "TCP/TLS" --> ATLAS
+  CTRL -- "SDK" --> CLOUD
+  UTIL -- "SMTP" --> SMTP
+
+  style CLIENT fill:#1a1040,stroke:#7c3aed,stroke-width:2px,color:#e0d7ff
+  style SERVER fill:#061828,stroke:#0ea5e9,stroke-width:2px,color:#bae6fd
+  style DATA  fill:#062010,stroke:#10b981,stroke-width:2px,color:#a7f3d0
+  style EXT   fill:#1a1000,stroke:#f59e0b,stroke-width:2px,color:#fde68a
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  2. CLASS DIAGRAM                                        -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="tab-class" class="section">
+  <div class="card">
+    <h2>Class Diagram — MongoDB Data Models <span class="badge badge-class">UML Class</span></h2>
+    <p>Represents all Mongoose schemas, their attributes, types, and relationships (associations/references).</p>
+    <div class="mermaid-box">
+      <div class="mermaid">
+classDiagram
+  direction LR
+
+  class User {
+    +ObjectId _id
+    +String userName
+    +String email
+    +String password (hashed)
+    +String phone
+    +String address
+    +String role (Auctioneer|Bidder|Super Admin)
+    +Object profileImage
+    +Object bankAccountDetails
+    +String paypalEmail
+    +Number unpaidCommission
+    +Number auctionsWon
+    +Number moneySpent
+    +Number moneyEarned
+    +Date createdAt
+    +comparePassword(pwd) Boolean
+    +getJWTToken() String
+  }
+
+  class AuctionItem {
+    +ObjectId _id
+    +String title
+    +String description
+    +String category
+    +String condition
+    +Array~Object~ images
+    +Number startingBid
+    +Number currentBid
+    +Date startTime
+    +Date endTime
+    +Boolean commissionCalculated
+    +ObjectId createdBy
+    +Object highestBidder
+    +Date createdAt
+  }
+
+  class Bid {
+    +ObjectId _id
+    +ObjectId auctionItem
+    +Object bidder
+    +String bidder.id
+    +String bidder.userName
+    +String bidder.profileImage
+    +Number amount
+    +Date createdAt
+  }
+
+  class Commission {
+    +ObjectId _id
+    +Number amount
+    +ObjectId user
+    +Date createdAt
+  }
+
+  class CommissionProof {
+    +ObjectId _id
+    +ObjectId userId
+    +Object proof
+    +String status (Pending|Approved|Rejected)
+    +Number amount
+    +String comment
+    +Date uploadedAt
+  }
+
+  User "1" --> "0..*" AuctionItem : creates (createdBy)
+  AuctionItem "1" --> "0..*" Bid : receives
+  User "1" --> "0..*" Bid : places
+  User "1" --> "0..*" Commission : owes
+  User "1" --> "0..*" CommissionProof : submits
+  AuctionItem "1" --> "0..1" User : highestBidder
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  3. SEQUENCE DIAGRAMS                                    -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="tab-seq" class="section">
+
+  <div class="card">
+    <h2>Sequence Diagram — User Registration &amp; Login <span class="badge badge-seq">UML Sequence</span></h2>
+    <p>Illustrates the step-by-step interaction between client, server, and database during authentication.</p>
+    <div class="mermaid-box">
+      <div class="mermaid">
+sequenceDiagram
+  actor User as 👤 User (Browser)
+  participant FE as React Frontend
+  participant API as Express API
+  participant MW as Auth Middleware
+  participant DB as MongoDB Atlas
+  participant CL as Cloudinary
+
+  User->>FE: Fill Register Form (name, email, role, image)
+  FE->>CL: Upload profile image
+  CL-->>FE: Return image URL + public_id
+  FE->>API: POST /api/v1/user/register (FormData)
+  API->>DB: Check if email exists
+  DB-->>API: Not found
+  API->>DB: Save new User document (hashed password)
+  DB-->>API: User saved
+  API->>API: Generate JWT token (jwtToken.js)
+  API-->>FE: 201 Created + Set-Cookie (JWT HttpOnly)
+  FE->>FE: Redux dispatch(userRegistered)
+  FE-->>User: Redirect to Home
+
+  Note over User, DB: — LOGIN FLOW —
+  User->>FE: Enter email + password
+  FE->>API: POST /api/v1/user/login
+  API->>DB: Find user by email
+  DB-->>API: Return User document
+  API->>API: bcrypt.comparePassword()
+  API->>API: Generate JWT token
+  API-->>FE: 200 OK + Set-Cookie (JWT)
+  FE->>FE: Redux dispatch(userFetched)
+  FE-->>User: Show authenticated UI
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Sequence Diagram — Place a Bid <span class="badge badge-seq">UML Sequence</span></h2>
+    <p>Shows the bidding flow from UI interaction through validation to database persistence.</p>
+    <div class="mermaid-box">
+      <div class="mermaid">
+sequenceDiagram
+  actor Bidder as 👤 Bidder
+  participant FE as React Frontend
+  participant API as Express API
+  participant AUTH as auth.js Middleware
+  participant CHECK as checkAuctionEndTime
+  participant CTRL as bidController
+  participant DB as MongoDB Atlas
+
+  Bidder->>FE: Enter bid amount & click "Place Bid"
+  FE->>API: POST /api/v1/bid/place/:auctionId
+  API->>AUTH: Verify JWT cookie
+  AUTH-->>API: User identity confirmed (role=Bidder)
+  API->>CHECK: Is auction still active?
+  CHECK->>DB: Fetch AuctionItem by ID
+  DB-->>CHECK: Auction document
+  alt Auction has ended
+    CHECK-->>FE: 400 – Auction has ended
+  else Auction is active
+    CHECK-->>API: Proceed
+    API->>CTRL: placeBid(auctionId, amount, user)
+    CTRL->>DB: Validate bid > currentBid
+    CTRL->>DB: Create Bid document
+    CTRL->>DB: Update AuctionItem.currentBid & highestBidder
+    DB-->>CTRL: Updated documents
+    CTRL-->>FE: 201 – Bid placed successfully
+    FE->>FE: Redux dispatch(bidPlaced)
+    FE-->>Bidder: Show updated bid leaderboard
+  end
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Sequence Diagram — Auction End &amp; Commission Flow <span class="badge badge-seq">UML Sequence</span></h2>
+    <p>Automated cron job workflow that closes expired auctions and triggers commission processing.</p>
+    <div class="mermaid-box">
+      <div class="mermaid">
+sequenceDiagram
+  participant CRON as node-cron (Scheduler)
+  participant ACRON as endedAuctionCron
+  participant VCRON as verifyCommissionCron
+  participant DB as MongoDB Atlas
+  participant EMAIL as Nodemailer (SMTP)
+  participant ADMIN as Super Admin
+
+  loop Every minute
+    CRON->>ACRON: Trigger job
+    ACRON->>DB: Find auctions where endTime <= now AND commissionCalculated=false
+    DB-->>ACRON: List of expired auctions
+    loop For each ended auction
+      ACRON->>DB: Get highest bidder from Bid collection
+      ACRON->>DB: Calculate 5% commission on final bid
+      ACRON->>DB: Create Commission document
+      ACRON->>DB: Update User.unpaidCommission (Auctioneer)
+      ACRON->>DB: Update AuctionItem.commissionCalculated = true
+      ACRON->>EMAIL: Notify winner via email
+      EMAIL-->>ACRON: Email sent
+    end
+  end
+
+  Note over CRON,EMAIL: — Commission Verification —
+  ADMIN->>DB: Review CommissionProof submissions
+  ADMIN->>DB: PUT /api/v1/superadmin/proof/:id (Approved)
+  DB-->>DB: Update CommissionProof.status = Approved
+  DB-->>DB: Reset Auctioneer.unpaidCommission
+  VCRON->>DB: Check pending proofs periodically
+  VCRON->>EMAIL: Alert admin of stale pending proofs
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  4. DEPLOYMENT DIAGRAM                                   -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="tab-dep" class="section">
+  <div class="card">
+    <h2>Deployment Diagram <span class="badge badge-dep">UML Deployment</span></h2>
+    <p>Physical deployment topology showing runtime nodes, hosted artifacts, and communication protocols.</p>
+    <div class="mermaid-box">
+      <div class="mermaid">
+graph TB
+  subgraph DEV["🖥 Developer Machine"]
+    direction LR
+    subgraph FE_NODE["Node: Browser (Client)"]
+      FE_APP["&lt;&lt;artifact&gt;&gt;\nReact SPA\n(Vite Dev Server :5173)"]
+    end
+    subgraph BE_NODE["Node: Node.js Server"]
+      BE_APP["&lt;&lt;artifact&gt;&gt;\nExpress.js API\n(:4000)"]
+      ENV["&lt;&lt;config&gt;&gt;\nconfig.env\n(JWT_SECRET, DB_URI...)"]
+    end
+  end
+
+  subgraph CLOUD_DB["☁️ MongoDB Atlas (Cloud)"]
+    ATLAS["&lt;&lt;database&gt;&gt;\nMongoDB Cluster\n(Users, Auctions,\nBids, Commissions)"]
+  end
+
+  subgraph CLOUD_CDN["☁️ Cloudinary CDN"]
+    CDN["&lt;&lt;storage&gt;&gt;\nImage Assets\n(Profile pics,\nAuction images,\nProof docs)"]
+  end
+
+  subgraph CLOUD_SMTP["☁️ SMTP Server"]
+    MAIL["&lt;&lt;service&gt;&gt;\nNodemailer\n(Email delivery)"]
+  end
+
+  FE_APP -- "HTTP REST\nAxios + Cookies\nPort 4000" --> BE_APP
+  BE_APP -- "Mongoose\nTLS/SSL\nPort 27017" --> ATLAS
+  BE_APP -- "HTTPS\nCloudinary SDK" --> CDN
+  BE_APP -- "SMTP\nPort 587" --> MAIL
+
+  style DEV fill:#1a1040,stroke:#7c3aed,stroke-width:2px,color:#e0d7ff
+  style CLOUD_DB fill:#062010,stroke:#10b981,stroke-width:2px,color:#a7f3d0
+  style CLOUD_CDN fill:#1a1000,stroke:#f59e0b,stroke-width:2px,color:#fde68a
+  style CLOUD_SMTP fill:#061828,stroke:#0ea5e9,stroke-width:2px,color:#bae6fd
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!--  5. USE CASE DIAGRAM                                     -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="tab-use" class="section">
+  <div class="card">
+    <h2>Use Case Diagram <span class="badge badge-use">UML Use Case</span></h2>
+    <p>Identifies all actors (Guest, Bidder, Auctioneer, Super Admin) and their interactions with the system.</p>
+    <div class="mermaid-box">
+      <div class="mermaid">
+graph LR
+  GUEST(("👤\nGuest"))
+  BIDDER(("👤\nBidder"))
+  AUCTION(("👤\nAuctioneer"))
+  ADMIN(("👤\nSuper Admin"))
+
+  subgraph SYS["🏛  MERN Auction Platform"]
+    direction TB
+    UC1["Register / Login"]
+    UC2["Browse Auctions"]
+    UC3["View Auction Details"]
+    UC4["Place a Bid"]
+    UC5["View Bid History"]
+    UC6["Create Auction Item"]
+    UC7["Upload Auction Images"]
+    UC8["Edit / Delete Auction"]
+    UC9["View My Auctions"]
+    UC10["Submit Commission Proof"]
+    UC11["View Leaderboard"]
+    UC12["Update Profile"]
+    UC13["Contact Support"]
+    UC14["Manage All Users"]
+    UC15["Review Commission Proofs"]
+    UC16["Approve / Reject Payment"]
+    UC17["View Platform Dashboard"]
+    UC18["Delete Any Auction"]
+  end
+
+  GUEST --> UC1
+  GUEST --> UC2
+  GUEST --> UC3
+  GUEST --> UC13
+
+  BIDDER --> UC1
+  BIDDER --> UC2
+  BIDDER --> UC3
+  BIDDER --> UC4
+  BIDDER --> UC5
+  BIDDER --> UC11
+  BIDDER --> UC12
+  BIDDER --> UC13
+
+  AUCTION --> UC1
+  AUCTION --> UC2
+  AUCTION --> UC6
+  AUCTION --> UC7
+  AUCTION --> UC8
+  AUCTION --> UC9
+  AUCTION --> UC10
+  AUCTION --> UC12
+
+  ADMIN --> UC14
+  ADMIN --> UC15
+  ADMIN --> UC16
+  ADMIN --> UC17
+  ADMIN --> UC18
+
+  style SYS fill:#0d1117,stroke:#7c3aed,stroke-width:2px,color:#e6edf3
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS for tabs -->
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      background: '#0a0e1a',
+      primaryColor: '#7c3aed',
+      primaryTextColor: '#e6edf3',
+      primaryBorderColor: '#a78bfa',
+      lineColor: '#38bdf8',
+      secondaryColor: '#0ea5e9',
+      tertiaryColor: '#10b981',
+      edgeLabelBackground: '#161b22',
+      clusterBkg: '#161b22',
+      titleColor: '#e6edf3',
+      actorBkg: '#161b22',
+      actorBorder: '#7c3aed',
+      actorTextColor: '#e6edf3',
+      actorLineColor: '#38bdf8',
+      signalColor: '#a78bfa',
+      signalTextColor: '#e6edf3',
+      labelBoxBkgColor: '#161b22',
+      labelBoxBorderColor: '#30363d',
+      labelTextColor: '#e6edf3',
+      loopTextColor: '#e6edf3',
+      noteBkgColor: '#1a1040',
+      noteTextColor: '#e6edf3',
+      noteBorderColor: '#7c3aed',
+      activationBkgColor: '#0ea5e920',
+      activationBorderColor: '#0ea5e9',
+      sequenceNumberColor: '#e6edf3',
+      fontFamily: 'Inter, sans-serif',
+    },
+    flowchart: { curve: 'basis', htmlLabels: true },
+    sequence: { diagramMarginX: 50, diagramMarginY: 20, actorMargin: 80, width: 150, height: 65, boxMargin: 10, boxTextMargin: 5, noteMargin: 10, messageMargin: 35 }
+  });
+
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
